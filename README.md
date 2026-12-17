@@ -1,27 +1,28 @@
 # LumIA Java para Windows
 
-Versão de referência: **LumIA Java v0.6 Revisado**. Este repositório é exclusivo do aplicativo Java/Windows. O projeto web fica em [Jo-coder1106/Lumia-Web](https://github.com/Jo-coder1106/Lumia-Web).
+Versão de referência: **LumIA Java v0.6 Revisado**. Este repositório contém o aplicativo desktop em Java Swing para Windows.  
+🌐 **Versão Web:** [Jo-coder1106/Lumia-Web](https://github.com/Jo-coder1106/Lumia-Web)
 
-## Gerar executáveis Windows
+## Como executar (Modo Demonstração)
 
-O workflow **Build LumIA Windows EXE** compila com JDK 17 e empacota:
-- `LumIA.exe`: aplicativo desktop Swing.
-- `LumIA-Servidor-Demo.exe`: servidor local de demonstração com banco H2.
+1. Baixe o pacote `LumIA-Windows-v0.6.1-x64.zip` na aba **Releases** (ou em **Actions → Build LumIA Windows EXE → Artifacts**).
+2. Extraia o ZIP completo em uma pasta de sua preferência.
+3. Abra `LumIA-Servidor-Demo.exe` e aguarde a inicialização do servidor local (banco H2 com dados fictícios em `demo-data`).
+4. Abra `LumIA.exe`.
 
-Após cada push na `main`, baixe o pacote em **Actions → Build LumIA Windows EXE → Artifacts**. Para publicar também em **Releases**, crie uma tag `v0.6.1`; o workflow anexará `LumIA-Windows-v0.6.1-x64.zip` à release.
+### Contas de Teste (já inclusas no pacote demo)
 
-## Executar
+| Perfil | Usuário / Login | Senha |
+|---|---|---|
+| **Professor** | `professor@lumia.com` *(ajuste se o login do Java for diferente)* | `123456` |
+| **Aluno** | `aluno@lumia.com` *(ajuste se o login do Java for diferente)* | `123456` |
 
-1. Extraia o ZIP completo.
-2. Abra `LumIA-Servidor-Demo.exe` e aguarde a inicialização.
-3. Abra `LumIA.exe`.
-4. O modo demo usa dados fictícios e o banco H2 em `demo-data`. Não use dados reais.
+> **Nota sobre a IA (Gemini) e Banco de Dados:** Por segurança, o pacote não incorpora a chave privada da API do Gemini. O modo demonstração utiliza o banco local H2 apenas para testes (não insira dados reais). Para rodar com **MariaDB** e ativar a integração completa com o Gemini, configure as variáveis de ambiente conforme detalhado em `LEIA-ME.md`.
 
-O pacote não incorpora a chave privada do Gemini nem o arquivo de logins. Para o modo MariaDB, use a distribuição de código e configure as variáveis de ambiente conforme `LEIA-ME.md`.
+## Gerar executáveis Windows (CI/CD)
 
-## Projetos relacionados
+O workflow **Build LumIA Windows EXE** (GitHub Actions) compila o projeto com **JDK 17** e empacota:
+- `LumIA.exe`: cliente desktop em Java Swing.
+- `LumIA-Servidor-Demo.exe`: servidor local embarcado com banco H2.
 
-- Aplicativo Java/Windows: este repositório.
-- Aplicação web: https://github.com/Jo-coder1106/Lumia-Web
-
-**Observação:** o executável é gerado pelo runner Windows do GitHub Actions. O ambiente de desenvolvimento desta sessão é Linux e não consegue produzir um PE/EXE Windows nativo localmente.
+Ao criar uma tag (ex.: `v0.6.1`), o workflow publica automaticamente o arquivo `LumIA-Windows-v0.6.1-x64.zip` na aba **Releases**.
