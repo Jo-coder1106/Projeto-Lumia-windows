@@ -14,8 +14,9 @@ Versão de referência: **LumIA Java v0.6 Revisado**. Este repositório contém 
 
 | Perfil | Usuário / Login | Senha |
 |---|---|---|
-| **Professor** | `professor@lumia.com` *(ajuste se o login do Java for diferente)* | `123456` |
-| **Aluno** | `aluno@lumia.com` *(ajuste se o login do Java for diferente)* | `123456` |
+| **Professor** | `professor@lumia.local`  | `Professor123!` |
+| **Aluno** | `aluno@lumia.local` | `Aluno12345!` |
+| **Admin** | `admin@lumia.local` | `Admin12345!` |
 
 > **Nota sobre a IA (Gemini) e Banco de Dados:** Por segurança, o pacote não incorpora a chave privada da API do Gemini. O modo demonstração utiliza o banco local H2 apenas para testes (não insira dados reais). Para rodar com **MariaDB** e ativar a integração completa com o Gemini, configure as variáveis de ambiente conforme detalhado em `LEIA-ME.md`.
 
@@ -25,4 +26,4 @@ O workflow **Build LumIA Windows EXE** (GitHub Actions) compila o projeto com **
 - `LumIA.exe`: cliente desktop em Java Swing.
 - `LumIA-Servidor-Demo.exe`: servidor local embarcado com banco H2.
 
-Ao criar uma tag (ex.: `v0.6.1`), o workflow publica automaticamente o arquivo `LumIA-Windows-v0.6.1-x64.zip` na aba **Releases**.
+
